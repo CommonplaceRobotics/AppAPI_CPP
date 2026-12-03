@@ -830,7 +830,7 @@ public:
     std::string RemoveTool();
 
     // =========================================================================
-    // App UI
+    // App UI, displayed in the Robot Control GUI
     // =========================================================================
 
     /**
@@ -1036,6 +1036,39 @@ public:
      * @param title The dialog title
      */
     void ShowErrorDialog(const std::string& message, const std::string& title);
+
+    // =========================================================================
+    // App web UI, displayed in the Robot Control GUI
+    // =========================================================================
+
+    /**
+     * @brief Reloads the web page on all connected RobotControl clients
+     */
+    void WebUIReload();
+
+    /**
+     * @brief Sets the currently shown web page
+     * @param url URL to the web page. "$ROBOT_ADDRESS" is replaced by the IP address that the iRC GUI is connected to.
+     */
+    void WebUISetCurrentPage(const std::string& url);
+
+    /**
+     * @brief Sets the web view available or unavailable. Should be called once the web server is ready to serve pages.
+     * @param isAvailable Set true to show the web browser, false to show the unavailable message.
+     */
+    void WebUISetAvailable(bool isAvailable);
+
+    /**
+     * @brief Replaces the unavailable message
+     * @param message message to be shown to the user when the web view is set unavailable
+     */
+    void WebUISetUnavailableMessage(const std::string message);
+
+    /**
+     * @brief Shows or hides the navigation bar above the integrated web browser (buttons for history, home and show-in-web-browser)
+     * @param showNavigation true to show the navigation bar, false to hide it
+     */
+    void WebUISetShowNavigation(bool showNavigation);
 
 protected:
     /**

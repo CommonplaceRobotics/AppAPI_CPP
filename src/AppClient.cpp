@@ -1631,8 +1631,7 @@ bool AppClient::IsAutomaticMotion()
 bool AppClient::WaitMotionDone(std::chrono::steady_clock::duration timeout, std::chrono::steady_clock::duration precision)
 {
     std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();
-    do
-    {
+    do {
         if (!IsAutomaticMotion()) return true;
         std::this_thread::sleep_for(precision);
     }
@@ -2879,6 +2878,109 @@ void AppClient::ShowWarningDialog(const std::string& message, const std::string&
 void AppClient::ShowErrorDialog(const std::string& message, const std::string& title)
 {
     ShowDialog(message, title, robotcontrolapp::ShowDialogRequest_DialogType_ERROR);
+}
+
+/**
+ * @brief Reloads the web page on all connected RobotControl clients
+ */
+void AppClient::WebUIReload()
+{
+    if (!IsConnected()) throw NotConnectedException();
+
+    robotcontrolapp::WebUIReloadPageRequest request;
+    request.set_app_name(GetAppName());
+
+    robotcontrolapp::WebUIReloadPageResponse response;
+    grpc::ClientContext context;
+    auto status = m_grpcStub->WebUIReload(&context, request, &response);
+    if (!status.ok())
+    {
+        throw std::runtime_error("request WebUIReload failed: " + status.error_message());
+    }
+}
+
+/**
+ * @brief Sets the currently shown web page
+ * @param url URL to the web page. "$ROBOT_ADDRESS" is replaced by the IP address that the iRC GUI is connected to.
+ */
+void AppClient::WebUISetCurrentPage(const std::string& url)
+{
+    if (!IsConnected()) throw NotConnectedException();
+
+    robotcontrolapp::WebUIRequest request;
+    request.set_app_name(GetAppName());
+    request.set_current_page(url);
+
+    robotcontrolapp::WebUIResponse response;
+    grpc::ClientContext context;
+    auto status = m_grpcStub->WebUIChange(&context, request, &response);
+    if (!status.ok())
+    {
+        throw std::runtime_error("request WebUISetCurrentPage failed: " + status.error_message());
+    }
+}
+
+/**
+ * @brief Sets the web view available or unavailable. Should be called once the web server is ready to serve pages.
+ * @param isAvailable Set true to show the web browser, false to show the unavailable message.
+ */
+void AppClient::WebUISetAvailable(bool isAvailable)
+{
+    if (!IsConnected()) throw NotConnectedException();
+
+    robotcontrolapp::WebUIRequest request;
+    request.set_app_name(GetAppName());
+    request.set_is_available(isAvailable);
+
+    robotcontrolapp::WebUIResponse response;
+    grpc::ClientContext context;
+    auto status = m_grpcStub->WebUIChange(&context, request, &response);
+    if (!status.ok())
+    {
+        throw std::runtime_error("request WebUISetAvailable failed: " + status.error_message());
+    }
+}
+
+/**
+ * @brief Replaces the unavailable message
+ * @param message message to be shown to the user when the web view is set unavailable
+ */
+void AppClient::WebUISetUnavailableMessage(const std::string message)
+{
+    if (!IsConnected()) throw NotConnectedException();
+
+    robotcontrolapp::WebUIRequest request;
+    request.set_app_name(GetAppName());
+    request.set_unavailable_message(message);
+
+    robotcontrolapp::WebUIResponse response;
+    grpc::ClientContext context;
+    auto status = m_grpcStub->WebUIChange(&context, request, &response);
+    if (!status.ok())
+    {
+        throw std::runtime_error("request WebUISetUnavailableMessage failed: " + status.error_message());
+    }
+}
+
+/**
+ * @brief Shows or hides the navigation bar above the integrated web browser (buttons for history, home and show-in-web-browser)
+ * @param showNavigation true to show the navigation bar, false to hide it
+ */
+void AppClient::WebUISetShowNavigation(bool showNavigation)
+{
+    if (!IsConnected()) throw NotConnectedException();
+
+    robotcontrolapp::WebUIRequest request;
+    request.set_app_name(GetAppName());
+    request.set_show_navigation(showNavigation);
+
+    robotcontrolapp::WebUIResponse response;
+    grpc::ClientContext context;
+    auto status = m_grpcStub->WebUIChange(&context, request, &response);
+    if (!status.ok())
+    {
+        throw std::runtime_error("request WebUISetShowNavigation failed: " + status.error_message());
+    }
 }
 
 } // namespace App
