@@ -30,12 +30,12 @@ RobotState::RobotState(const robotcontrolapp::RobotState& state)
         platformHeading = state.platform_pose().heading();
     }
 
-    for (int i = 0; i < state.joints_size() && i < joints.size(); i++)
+    for (size_t i = 0; (int)i < state.joints_size() && i < joints.size(); i++)
     {
         joints[i] = Joint(state.joints(i));
     }
 
-    for (int i = 0; i < state.gripper_state_size() && i < gripperState.size(); i++)
+    for (size_t i = 0; (int)i < state.gripper_state_size() && i < gripperState.size(); i++)
     {
         gripperState[i] = state.gripper_state(i);
     }

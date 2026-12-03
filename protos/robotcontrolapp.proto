@@ -69,6 +69,10 @@ service RobotControlApp {
     // UI
     rpc ShowDialog(ShowDialogRequest) returns (ShowDialogResponse);
 
+    // Web UI
+    rpc WebUIChange(WebUIRequest) returns (WebUIResponse);
+    rpc WebUIReload(WebUIReloadPageRequest) returns (WebUIReloadPageResponse);
+
     // Statistics
     rpc GetStatistics(StatisticsRequest) returns (StatisticsResponse);
 
@@ -918,6 +922,37 @@ message ShowDialogRequest {
 message ShowDialogResponse {
 
 }
+
+/*******************************************************************************
+ * Web UI
+ ******************************************************************************/
+
+message WebUIRequest
+{
+    // Name of the app. Must be equal to the name defined in rcapp.xml
+    string app_name = 1;
+
+    // The following optional parameters are changed only if set.
+
+    // Set true to show the navigation bar
+    optional bool show_navigation = 2;
+    // Set the web UI available
+    optional bool is_available = 3;
+    // Sets the message that is shown if the page is set unavailable
+    optional string unavailable_message = 4;
+    // The URL that should currently be shown
+    optional string current_page = 5;
+}
+
+message WebUIResponse{}
+
+message WebUIReloadPageRequest
+{
+    // Name of the app. Must be equal to the name defined in rcapp.xml
+    string app_name = 1;
+}
+
+message WebUIReloadPageResponse {}
 
 /*******************************************************************************
  * Program variables
