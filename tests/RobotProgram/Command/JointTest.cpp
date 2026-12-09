@@ -48,7 +48,8 @@ TEST(App_Command_Joint, ConstructorConstPosition)
         const float smooth = 34.5;
         const std::string abortCondition = "DIn21";
 
-        App::RobotProgram::Command::Joint cmd(pos[0], pos[1], pos[2], pos[3], pos[4], pos[5], pos[6], pos[7], pos[8], vel, acc, smooth, abortCondition);
+        App::RobotProgram::Command::Joint cmd(pos[0], pos[1], pos[2], pos[3], pos[4], pos[5], pos[6],
+                                              pos[7], pos[8], vel, acc, smooth, abortCondition);
         EXPECT_TRUE(cmd.IsPositionConstant());
         EXPECT_FALSE(cmd.IsPositionFromVariable());
         EXPECT_STREQ("", cmd.GetVariable().c_str());

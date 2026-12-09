@@ -12,6 +12,7 @@ namespace Command
  */
 Linear::Linear()
 {
+    data.set_type(robotcontrolapp::CmdLinearParameters_Type_Absolute);
     for (size_t i = 0; i < 3; i++) data.add_target_pos_ext_joints(0);
     SetVelocity(VELOCITY_DEFAULT);
     SetAcceleration(ACCELERATION_DEFAULT);
@@ -58,6 +59,7 @@ Linear::Linear(float x, float y, float z, float a, float b, float c, float e1, f
 
 /**
  * @brief Constructor
+ * @param motionType motion type
  * @param variableName variable name, the target position is read from this position variable
  * @param velocity velocity in mm/s
  * @param acceleration acceleration in percent (0..100)
@@ -73,6 +75,96 @@ Linear::Linear(const std::string& variableName, float velocity, float accelerati
     SetSmoothing(smoothing);
     SetAbortCondition(abortCondition);
     SetReferenceFrame("#base");
+}
+
+/**
+ * @brief Default constructor
+ */
+LinearRelativeBase::LinearRelativeBase()
+{
+    data.set_type(robotcontrolapp::CmdLinearParameters_Type_RelativeBase);
+}
+
+/**
+ * @brief Constructor
+ * @param x X target position in mm
+ * @param y Y target position in mm
+ * @param z Z target position in mm
+ * @param a A target orientation in degrees
+ * @param b B target orientation in degrees
+ * @param c C target orientation in degrees
+ * @param e1 E1 target position in user-defined units
+ * @param e2 E2 target position in user-defined units
+ * @param e3 E3 target position in user-defined units
+ * @param velocity velocity in mm/s
+ * @param acceleration acceleration in percent (0..100)
+ * @param smoothing smoothing in percent (0..100)
+ * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+ */
+LinearRelativeBase::LinearRelativeBase(float x, float y, float z, float a, float b, float c, float e1, float e2, float e3, float velocity, float acceleration,
+                                       float smoothing, const std::string& abortCondition)
+    : Linear(x, y, z, a, b, c, e1, e2, e3, velocity, acceleration, smoothing, abortCondition)
+{
+    data.set_type(robotcontrolapp::CmdLinearParameters_Type_RelativeBase);
+}
+
+/**
+ * @brief Constructor
+ * @param variableName variable name, the target position is read from this position variable
+ * @param velocity velocity in mm/s
+ * @param acceleration acceleration in percent (0..100)
+ * @param smoothing smoothing in percent (0..100)
+ * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+ */
+LinearRelativeBase::LinearRelativeBase(const std::string& variableName, float velocity, float acceleration, float smoothing, const std::string& abortCondition)
+    : Linear(variableName, velocity, acceleration, smoothing, abortCondition)
+{
+    data.set_type(robotcontrolapp::CmdLinearParameters_Type_RelativeBase);
+}
+
+/**
+ * @brief Default constructor
+ */
+LinearRelativeTool::LinearRelativeTool()
+{
+    data.set_type(robotcontrolapp::CmdLinearParameters_Type_RelativeTool);
+}
+
+/**
+ * @brief Constructor
+ * @param x X target position in mm
+ * @param y Y target position in mm
+ * @param z Z target position in mm
+ * @param a A target orientation in degrees
+ * @param b B target orientation in degrees
+ * @param c C target orientation in degrees
+ * @param e1 E1 target position in user-defined units
+ * @param e2 E2 target position in user-defined units
+ * @param e3 E3 target position in user-defined units
+ * @param velocity velocity in mm/s
+ * @param acceleration acceleration in percent (0..100)
+ * @param smoothing smoothing in percent (0..100)
+ * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+ */
+LinearRelativeTool::LinearRelativeTool(float x, float y, float z, float a, float b, float c, float e1, float e2, float e3, float velocity, float acceleration,
+                                       float smoothing, const std::string& abortCondition)
+    : Linear(x, y, z, a, b, c, e1, e2, e3, velocity, acceleration, smoothing, abortCondition)
+{
+    data.set_type(robotcontrolapp::CmdLinearParameters_Type_RelativeTool);
+}
+
+/**
+ * @brief Constructor
+ * @param variableName variable name, the target position is read from this position variable
+ * @param velocity velocity in mm/s
+ * @param acceleration acceleration in percent (0..100)
+ * @param smoothing smoothing in percent (0..100)
+ * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+ */
+LinearRelativeTool::LinearRelativeTool(const std::string& variableName, float velocity, float acceleration, float smoothing, const std::string& abortCondition)
+    : Linear(variableName, velocity, acceleration, smoothing, abortCondition)
+{
+    data.set_type(robotcontrolapp::CmdLinearParameters_Type_RelativeTool);
 }
 
 /**
@@ -128,7 +220,7 @@ void Linear::SetVariable(const std::string& variable)
  * @brief Gets the target X position
  * @return position in mm
  */
-float Linear::GetTargetX() const
+float Linear::GetX() const
 {
     return data.target_x();
 }
@@ -137,7 +229,7 @@ float Linear::GetTargetX() const
  * @brief Gets the target Y position
  * @return position in mm
  */
-float Linear::GetTargetY() const
+float Linear::GetY() const
 {
     return data.target_y();
 }
@@ -146,7 +238,7 @@ float Linear::GetTargetY() const
  * @brief Gets the target Z position
  * @return position in mm
  */
-float Linear::GetTargetZ() const
+float Linear::GetZ() const
 {
     return data.target_z();
 }
@@ -155,7 +247,7 @@ float Linear::GetTargetZ() const
  * @brief Gets the target A orientation
  * @return position in degrees
  */
-float Linear::GetTargetA() const
+float Linear::GetA() const
 {
     return data.target_a();
 }
@@ -164,7 +256,7 @@ float Linear::GetTargetA() const
  * @brief Gets the target B orientation
  * @return position in degrees
  */
-float Linear::GetTargetB() const
+float Linear::GetB() const
 {
     return data.target_b();
 }
@@ -173,7 +265,7 @@ float Linear::GetTargetB() const
  * @brief Gets the target C orientation
  * @return position in degrees
  */
-float Linear::GetTargetC() const
+float Linear::GetC() const
 {
     return data.target_c();
 }
@@ -182,7 +274,7 @@ float Linear::GetTargetC() const
  * @brief Sets the target X position
  * @param x position in mm
  */
-void Linear::SetTargetX(float x)
+void Linear::SetX(float x)
 {
     data.set_target_x(x);
     data.clear_target_pos_variable();
@@ -192,7 +284,7 @@ void Linear::SetTargetX(float x)
  * @brief Sets the target Y position
  * @param y position in mm
  */
-void Linear::SetTargetY(float y)
+void Linear::SetY(float y)
 {
     data.set_target_y(y);
     data.clear_target_pos_variable();
@@ -202,7 +294,7 @@ void Linear::SetTargetY(float y)
  * @brief Sets the target Z position
  * @param z position in mm
  */
-void Linear::SetTargetZ(float z)
+void Linear::SetZ(float z)
 {
     data.set_target_z(z);
     data.clear_target_pos_variable();
@@ -212,7 +304,7 @@ void Linear::SetTargetZ(float z)
  * @brief Sets the target A orientation
  * @param a orientation in degrees
  */
-void Linear::SetTargetA(float a)
+void Linear::SetA(float a)
 {
     data.set_target_a(a);
     data.clear_target_pos_variable();
@@ -222,7 +314,7 @@ void Linear::SetTargetA(float a)
  * @brief Sets the target B orientation
  * @param b orientation in degrees
  */
-void Linear::SetTargetB(float b)
+void Linear::SetB(float b)
 {
     data.set_target_b(b);
     data.clear_target_pos_variable();
@@ -232,7 +324,7 @@ void Linear::SetTargetB(float b)
  * @brief Sets the target C orientation
  * @param c orientation in degrees
  */
-void Linear::SetTargetC(float c)
+void Linear::SetC(float c)
 {
     data.set_target_c(c);
     data.clear_target_pos_variable();

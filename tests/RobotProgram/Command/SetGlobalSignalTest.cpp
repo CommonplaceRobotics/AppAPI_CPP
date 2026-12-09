@@ -41,12 +41,13 @@ TEST(App_Command_SetGlobalSignal, Constructor)
         const int id = -1;
         const bool state = false;
 
-        App::RobotProgram::Command::SetGlobalSignal cmd(id, state);
-        EXPECT_EQ(id, cmd.GetID());
-        EXPECT_EQ(state, cmd.GetState());
-        ASSERT_TRUE(cmd.GetCmdParameters().has_set_global_signal());
-        EXPECT_EQ(id, cmd.GetCmdParameters().set_global_signal().output_number());
-        EXPECT_EQ(state, cmd.GetCmdParameters().set_global_signal().target_state());
+        try
+        {
+            App::RobotProgram::Command::SetGlobalSignal cmd(id, state);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
     }
 
     {
@@ -65,12 +66,13 @@ TEST(App_Command_SetGlobalSignal, Constructor)
         const int id = 100;
         const bool state = false;
 
-        App::RobotProgram::Command::SetGlobalSignal cmd(id, state);
-        EXPECT_EQ(id, cmd.GetID());
-        EXPECT_EQ(state, cmd.GetState());
-        ASSERT_TRUE(cmd.GetCmdParameters().has_set_global_signal());
-        EXPECT_EQ(id, cmd.GetCmdParameters().set_global_signal().output_number());
-        EXPECT_EQ(state, cmd.GetCmdParameters().set_global_signal().target_state());
+        try
+        {
+            App::RobotProgram::Command::SetGlobalSignal cmd(id, state);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
     }
 }
 
@@ -156,11 +158,17 @@ TEST(App_Command_SetGlobalSignal, SetID)
         ASSERT_EQ(id, cmd.GetID());
         EXPECT_EQ(state, cmd.GetState());
 
-        cmd.SetID(id_new);
-        EXPECT_EQ(id_new, cmd.GetID());
+        try
+        {
+            cmd.SetID(id_new);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
+        EXPECT_EQ(id, cmd.GetID());
         EXPECT_EQ(state, cmd.GetState());
         ASSERT_TRUE(cmd.GetCmdParameters().has_set_global_signal());
-        EXPECT_EQ(id_new, cmd.GetCmdParameters().set_global_signal().output_number());
+        EXPECT_EQ(id, cmd.GetCmdParameters().set_global_signal().output_number());
         EXPECT_EQ(state, cmd.GetCmdParameters().set_global_signal().target_state());
     }
 
@@ -190,11 +198,17 @@ TEST(App_Command_SetGlobalSignal, SetID)
         ASSERT_EQ(id, cmd.GetID());
         EXPECT_EQ(state, cmd.GetState());
 
-        cmd.SetID(id_new);
-        EXPECT_EQ(id_new, cmd.GetID());
+        try
+        {
+            cmd.SetID(id_new);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
+        EXPECT_EQ(id, cmd.GetID());
         EXPECT_EQ(state, cmd.GetState());
         ASSERT_TRUE(cmd.GetCmdParameters().has_set_global_signal());
-        EXPECT_EQ(id_new, cmd.GetCmdParameters().set_global_signal().output_number());
+        EXPECT_EQ(id, cmd.GetCmdParameters().set_global_signal().output_number());
         EXPECT_EQ(state, cmd.GetCmdParameters().set_global_signal().target_state());
     }
 }

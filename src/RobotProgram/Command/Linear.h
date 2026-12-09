@@ -60,8 +60,8 @@ public:
      * @param smoothing smoothing in percent (0..100)
      * @param abortCondition abort condition, if true the motion is aborted and the next command is started
      */
-    Linear(const std::string& variableName, float velocity = VELOCITY_DEFAULT, float acceleration = ACCELERATION_DEFAULT, float smoothing = SMOOTHING_DEFAULT,
-           const std::string& abortCondition = "false");
+    Linear(const std::string& variableName, float velocity = VELOCITY_DEFAULT, float acceleration = ACCELERATION_DEFAULT,
+           float smoothing = SMOOTHING_DEFAULT, const std::string& abortCondition = "false");
 
     /**
      * @brief Gets the command parameters for AddCommandRequest
@@ -94,62 +94,62 @@ public:
      * @brief Gets the target X position
      * @return position in mm
      */
-    float GetTargetX() const;
+    float GetX() const;
     /**
      * @brief Gets the target Y position
      * @return position in mm
      */
-    float GetTargetY() const;
+    float GetY() const;
     /**
      * @brief Gets the target Z position
      * @return position in mm
      */
-    float GetTargetZ() const;
+    float GetZ() const;
     /**
      * @brief Gets the target A orientation
      * @return position in degrees
      */
-    float GetTargetA() const;
+    float GetA() const;
     /**
      * @brief Gets the target B orientation
      * @return position in degrees
      */
-    float GetTargetB() const;
+    float GetB() const;
     /**
      * @brief Gets the target C orientation
      * @return position in degrees
      */
-    float GetTargetC() const;
+    float GetC() const;
     /**
      * @brief Sets the target X position
      * @param x position in mm
      */
-    void SetTargetX(float x);
+    void SetX(float x);
     /**
      * @brief Sets the target Y position
      * @param y position in mm
      */
-    void SetTargetY(float y);
+    void SetY(float y);
     /**
      * @brief Sets the target Z position
      * @param z position in mm
      */
-    void SetTargetZ(float z);
+    void SetZ(float z);
     /**
      * @brief Sets the target A orientation
      * @param a orientation in degrees
      */
-    void SetTargetA(float a);
+    void SetA(float a);
     /**
      * @brief Sets the target B orientation
      * @param b orientation in degrees
      */
-    void SetTargetB(float b);
+    void SetB(float b);
     /**
      * @brief Sets the target C orientation
      * @param c orientation in degrees
      */
-    void SetTargetC(float c);
+    void SetC(float c);
 
     /**
      * @brief Gets the target position for E1
@@ -237,6 +237,90 @@ public:
      * @param frame Reference frame name
      */
     void SetReferenceFrame(const std::string& frame);
+};
+
+/**
+ * @brief A linear motion command, relative to the base or user coordinate system
+ */
+class LinearRelativeBase : public Linear
+{
+public:
+    /**
+     * @brief Default constructor
+     */
+    LinearRelativeBase();
+
+    /**
+     * @brief Constructor
+     * @param x X target position in mm
+     * @param y Y target position in mm
+     * @param z Z target position in mm
+     * @param a A target orientation in degrees
+     * @param b B target orientation in degrees
+     * @param c C target orientation in degrees
+     * @param e1 E1 target position in user-defined units
+     * @param e2 E2 target position in user-defined units
+     * @param e3 E3 target position in user-defined units
+     * @param velocity velocity in mm/s
+     * @param acceleration acceleration in percent (0..100)
+     * @param smoothing smoothing in percent (0..100)
+     * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+     */
+    LinearRelativeBase(float x, float y, float z, float a, float b, float c, float e1, float e2, float e3, float velocity = VELOCITY_DEFAULT,
+                       float acceleration = ACCELERATION_DEFAULT, float smoothing = SMOOTHING_DEFAULT, const std::string& abortCondition = "false");
+
+    /**
+     * @brief Constructor
+     * @param variableName variable name, the target position is read from this position variable
+     * @param velocity velocity in mm/s
+     * @param acceleration acceleration in percent (0..100)
+     * @param smoothing smoothing in percent (0..100)
+     * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+     */
+    LinearRelativeBase(const std::string& variableName, float velocity = VELOCITY_DEFAULT, float acceleration = ACCELERATION_DEFAULT,
+                       float smoothing = SMOOTHING_DEFAULT, const std::string& abortCondition = "false");
+};
+
+/**
+ * @brief A linear motion command, relative to the tool center point
+ */
+class LinearRelativeTool : public Linear
+{
+public:
+    /**
+     * @brief Default constructor
+     */
+    LinearRelativeTool();
+
+    /**
+     * @brief Constructor
+     * @param x X target position in mm
+     * @param y Y target position in mm
+     * @param z Z target position in mm
+     * @param a A target orientation in degrees
+     * @param b B target orientation in degrees
+     * @param c C target orientation in degrees
+     * @param e1 E1 target position in user-defined units
+     * @param e2 E2 target position in user-defined units
+     * @param e3 E3 target position in user-defined units
+     * @param velocity velocity in mm/s
+     * @param acceleration acceleration in percent (0..100)
+     * @param smoothing smoothing in percent (0..100)
+     * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+     */
+    LinearRelativeTool(float x, float y, float z, float a, float b, float c, float e1, float e2, float e3, float velocity = VELOCITY_DEFAULT,
+                       float acceleration = ACCELERATION_DEFAULT, float smoothing = SMOOTHING_DEFAULT, const std::string& abortCondition = "false");
+
+    /**
+     * @brief Constructor
+     * @param variableName variable name, the target position is read from this position variable
+     * @param velocity velocity in mm/s
+     * @param acceleration acceleration in percent (0..100)
+     * @param smoothing smoothing in percent (0..100)
+     * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+     */
+    LinearRelativeTool(const std::string& variableName, float velocity = VELOCITY_DEFAULT, float acceleration = ACCELERATION_DEFAULT,
+                       float smoothing = SMOOTHING_DEFAULT, const std::string& abortCondition = "false");
 };
 
 } // namespace Command

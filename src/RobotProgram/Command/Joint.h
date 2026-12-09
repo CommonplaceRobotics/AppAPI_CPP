@@ -60,7 +60,8 @@ public:
      * @param smoothing smoothing in percent (0..100)
      * @param abortCondition abort condition, if true the motion is aborted and the next command is started
      */
-    Joint(const std::string& variableName, float velocity = VELOCITY_DEFAULT, float acceleration = ACCELERATION_DEFAULT, float smoothing = SMOOTHING_DEFAULT,
+    Joint(const std::string& variableName, float velocity = VELOCITY_DEFAULT, float acceleration = ACCELERATION_DEFAULT,
+          float smoothing = SMOOTHING_DEFAULT,
           const std::string& abortCondition = "false");
 
     /**
@@ -225,6 +226,45 @@ public:
      * @param condition abort condition, if true the motion is aborted
      */
     void SetAbortCondition(const std::string& condition);
+};
+
+class JointRelative : public Joint
+{
+public:
+    /**
+     * @brief Default constructor
+     */
+    JointRelative();
+
+    /**
+     * @brief Constructor
+     * @param a1 target position joint 1 in mm or degress
+     * @param a2 target position joint 2 in mm or degress
+     * @param a3 target position joint 3 in mm or degress
+     * @param a4 target position joint 4 in mm or degress
+     * @param a5 target position joint 5 in mm or degress
+     * @param a6 target position joint 6 in mm or degress
+     * @param e1 target position external joint 1 in user-defined units
+     * @param e2 target position external joint 2 in user-defined units
+     * @param e3 target position external joint 3 in user-defined units
+     * @param velocity velocity in percent (0..100)
+     * @param acceleration acceleration in percent (0..100)
+     * @param smoothing smoothing in percent (0..100)
+     * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+     */
+    JointRelative(float a1, float a2, float a3, float a4, float a5, float a6, float e1, float e2, float e3, float velocity = VELOCITY_DEFAULT,
+                  float acceleration = ACCELERATION_DEFAULT, float smoothing = SMOOTHING_DEFAULT, const std::string& abortCondition = "false");
+
+    /**
+     * @brief Constructor
+     * @param variableName variable name, the target position is read from this position variable
+     * @param velocity velocity in percent (0..100)
+     * @param acceleration acceleration in percent (0..100)
+     * @param smoothing smoothing in percent (0..100)
+     * @param abortCondition abort condition, if true the motion is aborted and the next command is started
+     */
+    JointRelative(const std::string& variableName, float velocity = VELOCITY_DEFAULT, float acceleration = ACCELERATION_DEFAULT,
+                  float smoothing = SMOOTHING_DEFAULT, const std::string& abortCondition = "false");
 };
 
 } // namespace Command

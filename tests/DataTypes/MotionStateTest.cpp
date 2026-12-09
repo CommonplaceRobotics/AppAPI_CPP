@@ -49,7 +49,7 @@ TEST(App_MotionState, ConstructorGRPC)
         grpcState.set_current_source(robotcontrolapp::MotionState_MotionSource_JOG);
 
         // motion program
-        grpcState.mutable_motion_ipo()->set_runstate(robotcontrolapp::RunState::RUNNING);
+        grpcState.mutable_motion_ipo()->set_runstate(robotcontrolapp::RunState::NOT_RUNNING);
         grpcState.mutable_motion_ipo()->set_replay_mode(robotcontrolapp::ReplayMode::STEP);
         grpcState.mutable_motion_ipo()->set_main_program_name("MyMotionProg");
         grpcState.mutable_motion_ipo()->set_current_program_name("MyMotionSub");
@@ -87,7 +87,7 @@ TEST(App_MotionState, ConstructorGRPC)
         App::DataTypes::MotionState ms(grpcState);
 
         // motion program
-        EXPECT_EQ(App::DataTypes::MotionState::RunState::RUNNING, ms.motionProgram.runState);
+        EXPECT_EQ(App::DataTypes::MotionState::RunState::NOT_RUNNING, ms.motionProgram.runState);
         EXPECT_EQ(App::DataTypes::MotionState::ReplayMode::STEP, ms.motionProgram.replayMode);
         EXPECT_STREQ("MyMotionProg", ms.motionProgram.mainProgram.c_str());
         EXPECT_STREQ("MyMotionSub", ms.motionProgram.currentProgram.c_str());

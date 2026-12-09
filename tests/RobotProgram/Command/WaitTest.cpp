@@ -116,3 +116,33 @@ TEST(App_Command_Wait, SetDuration)
         EXPECT_STREQ("", cmd.GetCondition().c_str());
     }
 }
+
+TEST(App_Command_Wait, SetCondition)
+{
+    App::RobotProgram::Command::Wait cmd;
+    EXPECT_FALSE(cmd.IsDuration());
+    EXPECT_FALSE(cmd.IsCondition());
+    EXPECT_EQ(0, cmd.GetDuration());
+    EXPECT_STREQ("", cmd.GetCondition().c_str());
+
+    const char cond1[] = "DIn21";
+    cmd.SetCondition(cond1);
+    EXPECT_FALSE(cmd.IsDuration());
+    EXPECT_TRUE(cmd.IsCondition());
+    EXPECT_EQ(0, cmd.GetDuration());
+    EXPECT_STREQ(cond1, cmd.GetCondition().c_str());
+
+    const float duration = 123.45;
+    cmd.SetDuration(duration);
+    EXPECT_TRUE(cmd.IsDuration());
+    EXPECT_FALSE(cmd.IsCondition());
+    EXPECT_EQ(duration, cmd.GetDuration());
+    EXPECT_STREQ("", cmd.GetCondition().c_str());
+
+    const char cond2[] = "GSig10";
+    cmd.SetCondition(cond2);
+    EXPECT_FALSE(cmd.IsDuration());
+    EXPECT_TRUE(cmd.IsCondition());
+    EXPECT_EQ(0, cmd.GetDuration());
+    EXPECT_STREQ(cond2, cmd.GetCondition().c_str());
+}

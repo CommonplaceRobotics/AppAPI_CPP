@@ -41,12 +41,13 @@ TEST(App_Command_SetDigitalOutput, Constructor)
         const int id = -1;
         const bool state = false;
 
-        App::RobotProgram::Command::SetDigitalOutput cmd(id, state);
-        EXPECT_EQ(id, cmd.GetID());
-        EXPECT_EQ(state, cmd.GetState());
-        ASSERT_TRUE(cmd.GetCmdParameters().has_set_digital_out());
-        EXPECT_EQ(id, cmd.GetCmdParameters().set_digital_out().output_number());
-        EXPECT_EQ(state, cmd.GetCmdParameters().set_digital_out().target_state());
+        try
+        {
+            App::RobotProgram::Command::SetDigitalOutput cmd(id, state);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
     }
 
     {
@@ -65,12 +66,12 @@ TEST(App_Command_SetDigitalOutput, Constructor)
         const int id = 64;
         const bool state = false;
 
-        App::RobotProgram::Command::SetDigitalOutput cmd(id, state);
-        EXPECT_EQ(id, cmd.GetID());
-        EXPECT_EQ(state, cmd.GetState());
-        ASSERT_TRUE(cmd.GetCmdParameters().has_set_digital_out());
-        EXPECT_EQ(id, cmd.GetCmdParameters().set_digital_out().output_number());
-        EXPECT_EQ(state, cmd.GetCmdParameters().set_digital_out().target_state());
+        try {
+            App::RobotProgram::Command::SetDigitalOutput cmd(id, state);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
     }
 }
 
@@ -156,12 +157,12 @@ TEST(App_Command_SetDigitalOutput, SetID)
         ASSERT_EQ(id, cmd.GetID());
         EXPECT_EQ(state, cmd.GetState());
 
-        cmd.SetID(id_new);
-        EXPECT_EQ(id_new, cmd.GetID());
-        EXPECT_EQ(state, cmd.GetState());
-        ASSERT_TRUE(cmd.GetCmdParameters().has_set_digital_out());
-        EXPECT_EQ(id_new, cmd.GetCmdParameters().set_digital_out().output_number());
-        EXPECT_EQ(state, cmd.GetCmdParameters().set_digital_out().target_state());
+        try {
+            cmd.SetID(id_new);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
     }
 
     {
@@ -190,11 +191,11 @@ TEST(App_Command_SetDigitalOutput, SetID)
         ASSERT_EQ(id, cmd.GetID());
         EXPECT_EQ(state, cmd.GetState());
 
-        cmd.SetID(id_new);
-        EXPECT_EQ(id_new, cmd.GetID());
-        EXPECT_EQ(state, cmd.GetState());
-        ASSERT_TRUE(cmd.GetCmdParameters().has_set_digital_out());
-        EXPECT_EQ(id_new, cmd.GetCmdParameters().set_digital_out().output_number());
-        EXPECT_EQ(state, cmd.GetCmdParameters().set_digital_out().target_state());
+        try {
+            cmd.SetID(id_new);
+            FAIL();
+        }
+        catch (std::invalid_argument&)
+        {}
     }
 }

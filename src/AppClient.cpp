@@ -2905,6 +2905,7 @@ void AppClient::WebUIReload()
  */
 void AppClient::WebUISetCurrentPage(const std::string& url)
 {
+    if (url.empty()) throw std::invalid_argument("url must not be empty");
     if (!IsConnected()) throw NotConnectedException();
 
     robotcontrolapp::WebUIRequest request;
@@ -2947,6 +2948,7 @@ void AppClient::WebUISetAvailable(bool isAvailable)
  */
 void AppClient::WebUISetUnavailableMessage(const std::string message)
 {
+    if (message.empty()) throw std::invalid_argument("message must not be empty");
     if (!IsConnected()) throw NotConnectedException();
 
     robotcontrolapp::WebUIRequest request;

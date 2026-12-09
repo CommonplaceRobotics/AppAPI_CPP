@@ -1,5 +1,7 @@
 #include "SetGlobalSignal.h"
 
+#include <stdexcept>
+
 namespace App
 {
 namespace RobotProgram
@@ -14,6 +16,7 @@ namespace Command
  */
 SetGlobalSignal::SetGlobalSignal(uint32_t id, bool state)
 {
+    if (id >= 100) throw std::invalid_argument("id out of range");
     data.set_output_number(id);
     data.set_target_state(state);
 }
@@ -52,6 +55,7 @@ bool SetGlobalSignal::GetState() const
  */
 void SetGlobalSignal::SetID(uint32_t id)
 {
+    if (id >= 100) throw std::invalid_argument("id out of range");
     data.set_output_number(id);
 }
 
