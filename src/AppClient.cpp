@@ -1495,114 +1495,114 @@ void AppClient::GetTargetVelocities(float& e1, float& e2, float& e3)
 
 /**
  * @brief Sets the target velocities of external axes in velocity mode. Axes
- * that are not in velocity mode are ignored.
+ * that are not in velocity mode are ignored. Note: Currently this does nothing.
  * @param e1 target velocity of external axis 1 in user-defined units
  * @param e2 target velocity of external axis 2 in user-defined units
  * @param e3 target velocity of external axis 3 in user-defined units
  */
-void AppClient::SetTargetVelocities(float e1, float e2, float e3)
-{
-    if (!IsConnected()) throw NotConnectedException();
-
-    robotcontrolapp::TargetVelocityRequest request;
-    request.set_app_name(GetAppName());
-    request.set_velocity_e1(e1);
-    request.set_velocity_e2(e2);
-    request.set_velocity_e3(e3);
-
-    robotcontrolapp::TargetVelocityResponse response;
-    grpc::ClientContext context;
-    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
-
-    if (!status.ok())
-    {
-        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
-    }
-}
+//void AppClient::SetTargetVelocities(float e1, float e2, float e3)
+//{
+//    if (!IsConnected()) throw NotConnectedException();
+//
+//    robotcontrolapp::TargetVelocityRequest request;
+//    request.set_app_name(GetAppName());
+//    request.set_velocity_e1(e1);
+//    request.set_velocity_e2(e2);
+//    request.set_velocity_e3(e3);
+//
+//    robotcontrolapp::TargetVelocityResponse response;
+//    grpc::ClientContext context;
+//    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
+//
+//    if (!status.ok())
+//    {
+//        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
+//    }
+//}
 
 /**
- * @brief Sets the target velocity of external axis 1 in velocity mode
+ * @brief Sets the target velocity of external axis 1 in velocity mode. Note: Currently this does nothing.
  * @param vel target velocity in user-defined units
  * @return new target velocity or 0 if not in velocity mode
  */
-float AppClient::SetTargetVelocityE1(float vel)
-{
-    if (!IsConnected()) throw NotConnectedException();
-
-    robotcontrolapp::TargetVelocityRequest request;
-    request.set_app_name(GetAppName());
-    request.set_velocity_e1(vel);
-
-    robotcontrolapp::TargetVelocityResponse response;
-    grpc::ClientContext context;
-    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
-
-    if (!status.ok())
-    {
-        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
-    }
-
-    if (response.has_velocity_e1())
-        return response.velocity_e1();
-    else
-        return 0;
-}
-
-/**
- * @brief Sets the target velocity of external axis 2 in velocity mode
- * @param vel target velocity in user-defined units
- * @return new target velocity or 0 if not in velocity mode
- */
-float AppClient::SetTargetVelocityE2(float vel)
-{
-    if (!IsConnected()) throw NotConnectedException();
-
-    robotcontrolapp::TargetVelocityRequest request;
-    request.set_app_name(GetAppName());
-    request.set_velocity_e2(vel);
-
-    robotcontrolapp::TargetVelocityResponse response;
-    grpc::ClientContext context;
-    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
-
-    if (!status.ok())
-    {
-        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
-    }
-
-    if (response.has_velocity_e2())
-        return response.velocity_e2();
-    else
-        return 0;
-}
-
-/**
- * @brief Sets the target velocity of external axis 3 in velocity mode
- * @param vel target velocity in user-defined units
- * @return new target velocity or 0 if not in velocity mode
- */
-float AppClient::SetTargetVelocityE3(float vel)
-{
-    if (!IsConnected()) throw NotConnectedException();
-
-    robotcontrolapp::TargetVelocityRequest request;
-    request.set_app_name(GetAppName());
-    request.set_velocity_e3(vel);
-
-    robotcontrolapp::TargetVelocityResponse response;
-    grpc::ClientContext context;
-    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
-
-    if (!status.ok())
-    {
-        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
-    }
-
-    if (response.has_velocity_e3())
-        return response.velocity_e3();
-    else
-        return 0;
-}
+//float AppClient::SetTargetVelocityE1(float vel)
+//{
+//    if (!IsConnected()) throw NotConnectedException();
+//
+//    robotcontrolapp::TargetVelocityRequest request;
+//    request.set_app_name(GetAppName());
+//    request.set_velocity_e1(vel);
+//
+//    robotcontrolapp::TargetVelocityResponse response;
+//    grpc::ClientContext context;
+//    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
+//
+//    if (!status.ok())
+//    {
+//        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
+//    }
+//
+//    if (response.has_velocity_e1())
+//        return response.velocity_e1();
+//    else
+//        return 0;
+//}
+//
+///**
+// * @brief Sets the target velocity of external axis 2 in velocity mode. Note: Currently this does nothing.
+// * @param vel target velocity in user-defined units
+// * @return new target velocity or 0 if not in velocity mode
+// */
+//float AppClient::SetTargetVelocityE2(float vel)
+//{
+//    if (!IsConnected()) throw NotConnectedException();
+//
+//    robotcontrolapp::TargetVelocityRequest request;
+//    request.set_app_name(GetAppName());
+//    request.set_velocity_e2(vel);
+//
+//    robotcontrolapp::TargetVelocityResponse response;
+//    grpc::ClientContext context;
+//    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
+//
+//    if (!status.ok())
+//    {
+//        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
+//    }
+//
+//    if (response.has_velocity_e2())
+//        return response.velocity_e2();
+//    else
+//        return 0;
+//}
+//
+///**
+// * @brief Sets the target velocity of external axis 3 in velocity mode. Note: Currently this does nothing.
+// * @param vel target velocity in user-defined units
+// * @return new target velocity or 0 if not in velocity mode
+// */
+//float AppClient::SetTargetVelocityE3(float vel)
+//{
+//    if (!IsConnected()) throw NotConnectedException();
+//
+//    robotcontrolapp::TargetVelocityRequest request;
+//    request.set_app_name(GetAppName());
+//    request.set_velocity_e3(vel);
+//
+//    robotcontrolapp::TargetVelocityResponse response;
+//    grpc::ClientContext context;
+//    auto status = m_grpcStub->SetTargetVelocity(&context, request, &response);
+//
+//    if (!status.ok())
+//    {
+//        throw std::runtime_error("request SetTargetVelocity failed: " + status.error_message());
+//    }
+//
+//    if (response.has_velocity_e3())
+//        return response.velocity_e3();
+//    else
+//        return 0;
+//}
 
 /**
  * @brief Returns true if the robot moves automatically. This does not indicate

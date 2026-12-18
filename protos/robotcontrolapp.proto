@@ -1157,9 +1157,12 @@ message CmdProgramControlParameters
 
 message CmdSetVelocityParameters
 {
-    float velocity_e1 = 1;
-    float velocity_e2 = 2;
-    float velocity_e3 = 3;
+    // External axis index (0..2)
+    uint32 jointNum = 1;
+    // Target velocity in user-defined units
+    float velocity = 2;
+    // Acceleration in percent of the maximum acceleration (0..100)
+    float acceleration = 3;
 }
 
 message CmdCopyUserFrameParameters

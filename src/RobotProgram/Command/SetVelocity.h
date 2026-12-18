@@ -26,11 +26,11 @@ public:
 
     /**
      * @brief Constructor
-     * @param e1 velocity for E1 in user-defined units, is ignored if not in velocity mode
-     * @param e2 velocity for E2 in user-defined units, is ignored if not in velocity mode
-     * @param e3 velocity for E3 in user-defined units, is ignored if not in velocity mode
+     * @param axisIndex external axis index (0..2)
+     * @param velocity target velocity in user-defined units
+     * @param accelerationPercent acceleration in percent of the maximum acceleration (currently not used)
      */
-    SetVelocity(float e1, float e2, float e3);
+    SetVelocity(int axisIndex, float velocity, float accelerationPercent);
 
     /**
      * @brief Gets the command parameters for AddCommandRequest
@@ -38,36 +38,36 @@ public:
     virtual robotcontrolapp::AddCommandRequest_CmdParameters GetCmdParameters() const override;
 
     /**
-     * @brief Gets the velocity for E1
-     * @return velocity in user-defined units
+     * @brief Gets the external axis index
+     * @return external axis index (0..2)
      */
-    float GetE1() const;
+    int GetAxis() const;
     /**
-     * @brief Gets the velocity for E2
+     * @brief Gets the target velocity
      * @return velocity in user-defined units
      */
-    float GetE2() const;
+    float GetVel() const;
     /**
-     * @brief Gets the velocity for E3
-     * @return velocity in user-defined units
+     * @brief Gets the acceleration
+     * @return acceleration in percent of maximum acceleration (0..100)
      */
-    float GetE3() const;
+    float GetAcceleration() const;
 
     /**
-     * @brief Sets the velocity for E1
-     * @param velocity velocity in user-defined units
+     * @brief Sets the external axis index
+     * @param axis external axis index (0..2)
      */
-    void SetE1(float velocity);
+    void SetAxis(int axis);
     /**
-     * @brief Sets the velocity for E2
+     * @brief Sets the target velocity
      * @param velocity velocity in user-defined units
      */
-    void SetE2(float velocity);
+    void SetVel(float velocity);
     /**
-     * @brief Sets the velocity for E3
-     * @param velocity velocity in user-defined units
+     * @brief Sets the acceleration
+     * @param accelerationPercent acceleration in percent of maximum acceleration (0..100)
      */
-    void SetE3(float velocity);
+    void SetAcceleration(float accelerationPercent);
 };
 
 } // namespace Command

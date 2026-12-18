@@ -9,15 +9,18 @@ namespace Command
 
 /**
  * @brief Constructor
- * @param e1 velocity for E1 in user-defined units, is ignored if not in velocity mode
- * @param e2 velocity for E2 in user-defined units, is ignored if not in velocity mode
- * @param e3 velocity for E3 in user-defined units, is ignored if not in velocity mode
+ * @param axisIndex external axis index (0..2)
+ * @param velocity target velocity in user-defined units
+ * @param accelerationPercent acceleration in percent of the maximum acceleration (currently not used)
  */
-SetVelocity::SetVelocity(float e1, float e2, float e3)
+SetVelocity::SetVelocity(int axisIndex, float velocity, float accelerationPercent)
 {
-    data.set_velocity_e1(e1);
-    data.set_velocity_e2(e2);
-    data.set_velocity_e3(e3);
+    if (axisIndex < 0 || axisIndex >= 3) throw std::invalid_argument("invalid axis index");
+    if (accelerationPercent < 0 || accelerationPercent > 100) throw std::invalid_argument("invalid acceleration value");
+
+    data.set_jointnum(axisIndex);
+    data.set_velocity(velocity);
+    data.set_acceleration(accelerationPercent);
 }
 
 /**
@@ -31,57 +34,59 @@ robotcontrolapp::AddCommandRequest_CmdParameters SetVelocity::GetCmdParameters()
 }
 
 /**
- * @brief Gets the velocity for E1
+ * @brief Gets the external axis index
+ * @return external axis index (0..2)
+ */
+int SetVelocity::GetAxis() const
+{
+    return data.jointnum();
+}
+
+/**
+ * @brief Gets the target velocity
  * @return velocity in user-defined units
  */
-float SetVelocity::GetE1() const
+float SetVelocity::GetVel() const
 {
-    return data.velocity_e1();
+    return data.velocity();
 }
 
 /**
- * @brief Gets the velocity for E2
- * @return velocity in user-defined units
+ * @brief Gets the acceleration
+ * @return acceleration in percent of maximum acceleration (0..100)
  */
-float SetVelocity::GetE2() const
+float SetVelocity::GetAcceleration() const
 {
-    return data.velocity_e2();
+    return data.acceleration();
 }
 
 /**
- * @brief Gets the velocity for E3
- * @return velocity in user-defined units
+ * @brief Sets the external axis index
+ * @param axis external axis index (0..2)
  */
-float SetVelocity::GetE3() const
+void SetVelocity::SetAxis(int axis)
 {
-    return data.velocity_e3();
+    if (axis < 0 || axis >= 3) throw std::invalid_argument("invalid axis index");
+    data.set_jointnum(axis);
 }
 
 /**
- * @brief Sets the velocity for E1
+ * @brief Sets the target velocity
  * @param velocity velocity in user-defined units
  */
-void SetVelocity::SetE1(float velocity)
+void SetVelocity::SetVel(float velocity)
 {
-    data.set_velocity_e1(velocity);
+    data.set_velocity(velocity);
 }
 
 /**
- * @brief Sets the velocity for E2
- * @param velocity velocity in user-defined units
+ * @brief Sets the acceleration
+ * @param accelerationPercent acceleration in percent of maximum acceleration (0..100)
  */
-void SetVelocity::SetE2(float velocity)
+void SetVelocity::SetAcceleration(float accelerationPercent) 
 {
-    data.set_velocity_e2(velocity);
-}
-
-/**
- * @brief Sets the velocity for E3
- * @param velocity velocity in user-defined units
- */
-void SetVelocity::SetE3(float velocity)
-{
-    data.set_velocity_e3(velocity);
+    if (accelerationPercent < 0 || accelerationPercent > 100) throw std::invalid_argument("invalid acceleration value");
+    data.set_acceleration(accelerationPercent);
 }
 
 } // namespace Command
